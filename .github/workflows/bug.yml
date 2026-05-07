@@ -1,0 +1,15 @@
+name: Demonstrate uv --dev / UV_NO_DEV bug
+
+on: [push]
+
+env:
+  UV_NO_DEV: 1
+
+jobs:
+  bug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Run with --dev (should override UV_NO_DEV=1 but does not)
+        run: uv run --dev python -c 'import pytest; print("pytest is available")'
